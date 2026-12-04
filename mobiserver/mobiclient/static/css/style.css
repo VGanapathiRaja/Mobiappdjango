@@ -1,0 +1,197 @@
+* {
+    padding: 0%;
+    margin: 0%;
+    box-sizing: border-box;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+
+header {
+    background-color: black;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 10px 60px;
+    color: #fff;
+}
+
+.logo {
+    padding: 10px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+
+.mobimobileicons {
+    font-size: 36px;
+    display: none;
+    padding: 10px;
+}
+
+.menus ul li {
+    display: inline-block;
+    list-style-type: none;
+    padding: 10px;
+}
+
+.menus a {
+    color: #fff;
+    font-size: 18px;
+    text-decoration: none;
+}
+
+.menus li:hover a {
+    color: rgb(75, 75, 230);
+    transition: all .5s ease-in-out;
+    border-bottom: 1px solid blueviolet;
+}
+
+.menus .supermenus {
+    position: relative;
+}
+
+.menus .supermenus:hover .submenus {
+    display: block;
+}
+
+.menus .submenus {
+    position: absolute;
+    /* top: 50px; */
+    display: none;
+}
+
+.menus .submenus li {
+    background-color: blueviolet;
+    padding: 10px;
+    margin: 5px 0;
+    width: 200px;
+}
+
+.menus .submenus a {
+    color: black !important;
+}
+
+.btnmobile {
+    background-color: blueviolet;
+    border-radius: 10px;
+    padding: 10px 30px !important;
+}
+
+footer {
+    padding: 60px 60px;
+    background-color: rgb(31, 30, 30);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.footerbox {
+    padding: 20px 40px;
+    width: 300px;
+    margin: 10px 0;
+    color: #fff;
+}
+
+.footerbox h3 {
+    padding: 10px;
+    font-size: 16px;
+}
+
+.footerbox ul li {
+    padding: 10px;
+    list-style-type: square;
+}
+
+.footerbox a {
+    text-decoration: none;
+    color: #fff;
+}
+
+.footerbox li:hover a {
+    color: blueviolet;
+    border-bottom: 1px solid blue;
+}
+
+.map {
+    width: 500px !important;
+    height: 300px;
+}
+
+.herosection {
+    padding: 60px 60px;
+    background-image: url('../assets/hero.jpg');
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.herocontent {
+    padding: 30px 20px;
+    margin: 10px 0;
+    width: 600px;
+    background-color: rgba(205, 201, 201, 0.342);
+    text-align: center;
+}
+
+.herocontent button {
+    padding: 15px 30px;
+    background-color: blueviolet;
+    color: #fff;
+    font-size: 18px;
+    border: none;
+}
+
+.herocontent h1,
+.herocontent p {
+    padding: 10px;
+}
+
+
+@media (min-width: 320px) and (max-width: 480px) {
+    header {
+        display: block;
+        padding: 20px;
+        position: relative;
+    }
+
+    .mobimobileicons {
+        display: block;
+    }
+
+    .menus ul li {
+        display: block;
+    }
+
+    .menus {
+        background-color: rgb(39, 38, 38);
+        padding: 10px;
+        width: 100%;
+        position: absolute;
+        left: -98%;
+    }
+
+    .menus.show {
+        left: 0;
+    }
+
+    footer {
+        padding: 60px 10px;
+        display: block;
+    }
+
+    .map {
+        width: inherit !important;
+    }
+
+    .map iframe {
+        width: 250px;
+    }
+
+    .footerbox {
+        padding: 20px 20px;
+        margin: 10px 0;
+    }
+}

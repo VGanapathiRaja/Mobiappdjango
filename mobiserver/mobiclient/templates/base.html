@@ -1,0 +1,81 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="{% static 'assets/logo.jpg' %}" type="image/x-icon">
+    <title>{% block Title %} {{ Title }} {% endblock %} </title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">
+            <div class="brand">Mobi Bussiness</div>
+            <div class="mobimobileicons" id="mobileicons">
+                <ion-icon name="menu-outline"></ion-icon>
+            </div>
+        </div>
+        <div class="menus" id="navitems">
+            <ul>
+                <li><a href="{% url 'home' %}">Home</a></li>
+                <li><a href="{% url 'about' %}">About</a></li>
+                <li><a href="{% url 'service' %}">Service</a></li>
+                <li class="supermenus"><a href="{% url 'service' %}">Works</a>
+                    <ul class="submenus">
+                        <li><a href="{% url 'service' %}"> Web Work </a></li>
+                        <li><a href="{% url 'service' %}"> Mobile Work </a></li>
+                        <li><a href="{% url 'service' %}"> Software Work </a></li>
+                    </ul>
+                </li>
+                <li class="btnmobile"><a href="{% url 'contact' %}">Contact</a></li>
+                <li class="btnmobile"><a href="{% url 'contact' %}">Vlogs</a></li>
+            </ul>
+        </div>
+    </header>
+
+    {% block content%}
+
+
+    {% endblock %}
+
+    <footer>
+        <div class="footerbox">
+            <h3>Addresss</h3>
+            <p>Address
+                1234 Street Name
+                City, AA 9999</p>
+
+            <h3>Contacts</h3>
+
+            <p>Email: support@mobirise.com</p>
+            <p> Phone: +1 (0) 000 0000 001</p>
+            <p> Fax: +1 (0) 000 0000 002</p>
+        </div>
+        <div class="footerbox">
+            <h3>Links</h3>
+            <ul>
+                <li><a href="#">Projects</a></li>
+                <li><a href="#">Team</a></li>
+                <li><a href="#">Help</a></li>
+                <li><a href="#">Tech Support</a></li>
+                <li><a href="#">Contacts</a></li>
+            </ul>
+        </div>
+        <div class="footerbox map">
+            <h3>Location</h3><iframe frameborder="0" scrolling="no" marginheight="0" marginwidth="0" style="border:0"
+                allowfullscreen
+                src="https://www.google.com/maps/embed/v1/place?key=AIzaSyBVizdQeh3udy11xDc5Ao2YStR2gLc-rfc&amp;q=Chennai&amp;maptype=roadmap&amp;zoom=14"><a
+                    href="https://www.gps.ie/" rel="nofollow">gps trackers</a></iframe>
+        </div>
+    </footer>
+
+    <script src="{% static 'js/script.js' %}"></script>
+    <script type="module" src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"></script>
+</body>
+
+</html>
