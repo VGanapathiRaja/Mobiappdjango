@@ -1,0 +1,53 @@
+{% block content %}
+<div class="formsection">
+    <div class="formleft">
+        <h1>Sign hhhhh up for training now!</h1>
+        <p>Our AMP HTML Business School Template has only one mission - help you make first steps and launch your
+            start-up and keep your business growing. With our courses you will gain deep knowledge on how the
+            current marketing works, how to manage your time and investments and find innovative ideas.</p>
+        <div class="btns">
+            <button>Get Started</button>
+            <button>More Info</button>
+        </div>
+    </div>
+    <div class="formright">
+        <h3>Contact Us</h3>
+        <p>Reach out to us to find out more on AMP HTML Business School Template.</p>
+        <form id="myForm">
+            <div class="inputs">
+                <label for="cname">Full Name</label>
+                <div>
+                    <input type="text" name="cname" id="clientname" placeholder="Enter your Full name">
+                    <p id="nameErr"></p>
+                </div>
+            </div>
+            <div class="inputs">
+                <label for="cname">Mobile number</label>
+                <div>
+                    <input type="tel" name="cmobile" id="clientmobile" placeholder="Enter your Mobile number">
+                    <p id="mobileErr"></p>
+                </div>
+            </div>
+            <div class="inputs">
+                <label for="cname">Email</label>
+                <div>
+                    <input type="email" name="cemail" id="clientemail" placeholder="Enter your Email">
+                    <p id="emailErr"></p>
+                </div>
+            </div>
+            <div class="inputs">
+                <label for="cname">Messages</label>
+                <div>
+                    <textarea name="cmessages" id="cmessages"
+                        placeholder="Enter your Messages below 100 words....!"></textarea>
+                    <p id="messagesErr"></p>
+                </div>
+            </div>
+            <div class="btns">
+                <button type="submit">Send Messages..!</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+{% endblock %}

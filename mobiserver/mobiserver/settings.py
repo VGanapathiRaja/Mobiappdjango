@@ -75,8 +75,12 @@ WSGI_APPLICATION = 'mobiserver.wsgi.application'
 
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        'ENGINE': 'django.db.backends.mysql',
+        'NAME': 'batchpython02',
+        'HOST': 'localhost',
+        'USER': "root",
+        "PASSWORD": 'Root@123',
+        'PORT' : 3306,
     }
 }
 

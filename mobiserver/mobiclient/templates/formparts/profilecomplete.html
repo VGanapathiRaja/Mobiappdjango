@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block Title %} Connect page 😍😍😎😎😎 {% endblock %}
+
+{% block content %}
+<div class="form">
+    <form id="siginform" method="post">
+        {% csrf_token %}
+        <div class="inputs">
+            <label for="cname">User Name</label>
+            <div>
+                <input type="text" name="sname" id="clientname" placeholder="Enter your User name">
+                <p id="nameErr"></p>
+
+                <button type=""></button>
+            </div>
+        </div>
+        <div class="inputs">
+            <label for="cname">User Email</label>
+            <div>
+                <input type="email" name="uemail" id="clientname" placeholder="Enter your User Email">
+                <p id="nameErr"></p>
+            </div>
+        </div>
+        <div class="inputs">
+            <label for="cname">User Mobile</label>
+            <div>
+                <input type="tel" name="uemail" id="clientname" placeholder="Enter your User Email">
+                <p id="nameErr"></p>
+            </div>
+        </div>
+        <div class="inputs">
+            <label for="cname">User Password</label>
+            <div>
+                <input type="password" name="upassword" id="clientname" placeholder="Enter your User Password">
+                <p id="nameErr"></p>
+            </div>
+        </div>
+        <div class="inputs">
+            <label for="cname">User Profile</label>
+            <div>
+                <input type="file" name="uemail" id="clientimages" placeholder="Enter your User Email">
+                <p id="nameErr"></p>
+            </div>
+        </div>
+        <div class="inputs">
+            <button type="submit">Complete profile </button>
+        </div>
+    </form>
+</div>
+{% endblock %}
