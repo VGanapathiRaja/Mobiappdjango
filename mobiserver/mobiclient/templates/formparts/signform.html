@@ -33,35 +33,6 @@
 </div>
 
 
-<div style="display: flex; justify-content: center; align-items: center; padding: 30px 40px;">
-
-    <div>
-        <table>
-            <h1>User sigin Data's</h1>
-            <thead>
-                <td>sigin id</td>
-                <td>User name</td>
-                <td>User Email</td>
-                <td>User Password</td>
-                <td colspan="2">Action</td>
-            </thead>
-            <tbody>
-                {% for ud in usersiginDatas %}
-                <tr>
-                    <td>{{ud.id}}</td>
-                    <td>{{ud.uname}}</td>
-                    <td>{{ud.uemail}}</td>
-                    <td>{{ud.upassword}}</td>
-                    <td><button>Update</button></td>
-                    <td><button>Delete</button></td>
-                </tr>
-                {% endfor %}
-            </tbody>
-
-        </table>
-    </div>
-</div>
-
 
 <script>
 
@@ -125,18 +96,28 @@
                     .then(response => response.json())
 
                     .then(data => {
-                        alert("data sended")
+
                         console.log(data);
-                        // if (data.status === "success") {
-                        //     document.getElementById("successMsg").innerHTML =
-                        //         data.message;
 
-                        //     document.getElementById("siginform").reset();
+                        if (data.status === "success") {
 
-                        // }
-                        // else {
-                        //     alert(data.message);
-                        // }
+                            document.getElementById("successMsg").innerHTML =
+                                data.message;
+
+                            document.getElementById("successMsg").style.color = "green";
+
+                            document.getElementById("siginform").reset();
+
+                        }
+                        else {
+
+                            document.getElementById("successMsg").innerHTML =
+                                data.message;
+
+                            document.getElementById("successMsg").style.color = "red";
+
+                        }
+
                     })
 
                     .catch(error => {

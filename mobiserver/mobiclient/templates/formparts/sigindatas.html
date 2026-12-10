@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block Title %} Signdata page 😍😍😎😎😎 {% endblock %}
+{% block content %}
+
+<div style="display: flex; justify-content: center; align-items: center; padding: 30px 40px;">
+
+    <div>
+        <table>
+            <h1>User sigin Data's</h1>
+            <thead>
+                <td>sigin id</td>
+                <td>User name</td>
+                <td>User Email</td>
+                <td>User Password</td>
+                <td colspan="2">Action</td>
+            </thead>
+            <tbody>
+                {% for ud in usersiginDatas %}
+                <tr>
+                    <td>{{ud.id}}</td>
+                    <td>{{ud.uname}}</td>
+                    <td>{{ud.uemail}}</td>
+                    <td>{{ud.upassword}}</td>
+                    <td><a href="{% url 'usdata' ud.id %}">Update</a></td>
+                    <td>
+                        <form action="{% url 'dsdata' ud.id %}">
+                            {% csrf_token %}
+                            <button>Delete </button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+    </div>
+</div>
+
+{%endblock%}

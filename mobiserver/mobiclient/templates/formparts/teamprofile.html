@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+{% block Title %} ABout page 😍😍😎😎😎 {% endblock %}
+
+{% block content %}
+
+<section class="herosec">
+    <div class="herocontent">
+        <h1> Business School Learning</h1>
+        <p>Template
+            Our AMP HTML Business School Template has only one mission - help you make first steps and launch your
+            start-up and keep your business growing. With our courses you will gain deep knowledge on how the
+            current marketing works, how to manage your time and investments and find innovative ideas.</p>
+        <div class="btns">
+            <button>Get Started</button>
+            <button>More Info</button>
+        </div>
+    </div>
+</section>
+
+<section>
+    <div style="padding: 50px 60px;">
+        {% for tp in Teamprofile %}
+        <p><span>{{tp.id}}</span> <strong> {{tp.uname}} </strong></p>
+        <span><img src="{{ tp.uprofile.url }}" alt="{{ user.sname }}" width="150" height="150"
+                style="object-fit: cover; border-radius: 50%;"></span>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="teamsec">
+    <div class="headingpart">
+        <h1>Out Team <span> Team Members..! </span></h1>
+        <p>Be successful. Find partners. Build your startup. </p>
+        <div class="line"></div>
+    </div>
+    <div class="allteams">
+
+
+        {% for tp in Teamprofile %}
+        <div class="team">
+            <div class="teamember">
+                <img src="{{ tp.uprofile.url }}" alt="{{ user.sname }}">
+            </div>
+            <div class="teaminfo">
+                <h3> {{tp.uname}} </h3>
+                <p> {{tp.uemail}} </p>
+            </div>
+        </div>
+
+        <!-- 
+        <p><span>{{tp.id}}</span> <strong> {{tp.uname}} </strong></p>
+        <span><img src="{{ tp.uprofile.url }}" alt="{{ user.sname }}" width="150" height="150"
+                style="object-fit: cover; border-radius: 50%;"></span> -->
+        {% endfor %}
+
+        <!-- <div class="team">
+            <div class="teamember">
+                <img src="../static/assets/face2.jpg" alt="team face">
+            </div>
+            <div class="teaminfo">
+                <h3>Jane Smith</h3>
+                <p>Lead</p>
+            </div>
+        </div>
+
+        <div class="team">
+            <div class="teamember">
+                <img src="../static/assets/face1.jpg" alt="team face">
+            </div>
+            <div class="teaminfo">
+                <h3>Jane Smith</h3>
+                <p>Lead</p>
+            </div>
+        </div>
+
+        <div class="team">
+            <div class="teamember">
+                <img src="../static/assets/face3.jpg" alt="team face">
+            </div>
+            <div class="teaminfo">
+                <h3>Jane Smith</h3>
+                <p>Lead</p>
+            </div>
+        </div>
+
+        <div class="team">
+            <div class="teamember">
+                <img src="../static/assets/face1.jpg" alt="team face">
+            </div>
+            <div class="teaminfo">
+                <h3>Jane Smith</h3>
+                <p>Lead</p>
+            </div>
+        </div> -->
+    </div>
+
+</section>
+
+{% endblock %}

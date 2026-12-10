@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block Title %} Connect page 😍😍😎😎😎 {% endblock %}
+{% block content %}
+<div class="form">
+    <form id="siginform" method="POST">
+        {% csrf_token %}
+
+        <div class="inputs">
+            <label for="clientname">User Name</label>
+            <input type="text" name="uname" id="clientname" value="{{updatedata.uname}}">
+            <p id="nameErr"></p>
+        </div>
+
+        <div class="inputs">
+            <label for="clientemail">User Email</label>
+            <input type="email" name="uemail" id="clientemail" value="{{updatedata.uemail}}">
+            <p id="emailErr"></p>
+        </div>
+
+        <div class="inputs">
+            <label for="clientpassword">User Password</label>
+            <input type="password" name="upassword" id="clientpassword" value="{{updatedata.upassword}}">
+            <p id="passwordErr"></p>
+        </div>
+
+        <div class="inputs">
+            <button type="submit">save updated data</button>
+        </div>
+
+        <p id="successMsg"></p>
+    </form>
+
+</div>
+{% endblock %}

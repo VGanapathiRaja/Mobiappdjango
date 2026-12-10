@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block Title %}
+Registration Page
+{% endblock %}
+
+{% block content %}
+
+<div class="form">
+
+    <form id="siginform" method="POST" enctype="multipart/form-data">
+
+        {% csrf_token %}
+
+        <div class="inputs">
+            <label>User Name</label>
+            <input type="text" name="uname" placeholder="Enter your User name" required>
+        </div>
+
+        <div class="inputs">
+            <label>User Email</label>
+            <input type="email" name="uemail" placeholder="Enter your Email" required>
+        </div>
+
+        <div class="inputs">
+            <label>User Mobile</label>
+            <input type="tel" name="umobile" placeholder="Enter your Mobile" required>
+        </div>
+
+        <div class="inputs">
+            <label>User Password</label>
+            <input type="password" name="upassword" placeholder="Enter your Password" required>
+        </div>
+
+        <div class="inputs">
+            <label>User Profile</label>
+            <input type="file" name="uprofile" accept="image/*" required>
+        </div>
+
+        <div class="inputs">
+            <button type="submit">
+                Complete Profile
+            </button>
+        </div>
+
+    </form>
+
+</div>
+
+
+{% endblock %}

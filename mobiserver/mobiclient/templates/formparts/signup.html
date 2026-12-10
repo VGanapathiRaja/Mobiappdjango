@@ -1,0 +1,235 @@
+{% extends 'base.html' %}
+{% block Title %} Connect page 😍😍😎😎😎 {% endblock %}
+{% block content %}
+<div class="form">
+    <form id="siginform" method="POST" action="">
+        {% csrf_token %}
+
+        <div class="inputs">
+            <label for="clientname">User Name</label>
+            <input type="text" name="uname" id="clientname" placeholder="Enter your User name">
+            <p id="nameErr"></p>
+        </div>
+
+        <div class="inputs">
+            <label for="clientemail">User Email</label>
+            <input type="email" name="uemail" id="clientemail" placeholder="Enter your User Email">
+            <p id="emailErr"></p>
+        </div>
+
+        <div class="inputs">
+            <label for="clientpassword">User Password</label>
+            <input type="password" name="upassword" id="clientpassword" placeholder="Enter your User Password">
+            <p id="passwordErr"></p>
+        </div>
+
+        <div class="inputs">
+            <button type="submit">Sign In</button>
+        </div>
+
+        <p id="successMsg"></p>
+    </form>
+
+</div>
+
+
+<div style="display: flex; justify-content: center; align-items: center; padding: 30px 40px;">
+
+    <div>
+        <table>
+            <h1>User sigin Data's</h1>
+            <thead>
+                <td>sigin id</td>
+                <td>User name</td>
+                <td>User Email</td>
+                <td>User Password</td>
+                <td colspan="2">Action</td>
+            </thead>
+            <tbody>
+                {% for ud in usersiginDatas %}
+                <tr>
+                    <td>{{ud.id}}</td>
+                    <td>{{ud.uname}}</td>
+                    <td>{{ud.uemail}}</td>
+                    <td>{{ud.upassword}}</td>
+                    <td><a href="{% url 'updatesdata' ud.id %}">Update</a></td>
+                    <td>
+                        <form method="post" action="{% url 'deletedata' ud.id %}"> {% csrf_token %}
+                            <button>Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+    </div>
+</div>
+
+
+<script>
+
+
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const form = document.getElementById("siginform");
+        form.addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            let username = document.getElementById("clientname").value.trim();
+            let email = document.getElementById("clientemail").value.trim();
+            let password = document.getElementById("clientpassword").value;
+
+            let nameErr = document.getElementById("nameErr");
+            let emailErr = document.getElementById("emailErr");
+            let passwordErr = document.getElementById("passwordErr");
+
+            nameErr.innerHTML = "";
+            emailErr.innerHTML = "";
+            passwordErr.innerHTML = "";
+
+            let isValid = true;
+
+            if (username === "") {
+                nameErr.innerHTML = "Username is required";
+                isValid = false;
+            }
+
+            let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            if (email === "") {
+                emailErr.innerHTML = "Email is required";
+                isValid = false;
+            }
+            else if (!emailPattern.test(email)) {
+                emailErr.innerHTML = "Enter a valid email";
+                isValid = false;
+            }
+            if (password === "") {
+                passwordErr.innerHTML = "Password is required";
+                isValid = false;
+            }
+            else if (password.length < 8) {
+                passwordErr.innerHTML = "Password must contain 8 characters";
+                isValid = false;
+            }
+
+            if (isValid) {
+
+                let formData = new FormData(this);
+
+                fetch("/signin/", {
+                    method: "POST",
+                    body: formData,
+                    headers: {
+                        "X-Requested-With": "XMLHttpRequest"
+                    }
+                })
+
+                    .then(response => response.json())
+
+                    .then(data => {
+
+                        console.log(data);
+
+                        if (data.status === "success") {
+
+                            document.getElementById("successMsg").innerHTML =
+                                data.message;
+
+                            document.getElementById("successMsg").style.color = "green";
+
+                            document.getElementById("siginform").reset();
+
+                        }
+                        else {
+
+                            document.getElementById("successMsg").innerHTML =
+                                data.message;
+
+                            document.getElementById("successMsg").style.color = "red";
+
+                        }
+
+                    })
+
+                    .catch(error => {
+                        console.log("Error:", error);
+                        alert('data not sended')
+                    });
+            }
+
+        })
+    });
+
+</script>
+<!-- 
+<div class="form">
+    <form id="siginform" method="post">
+        {% csrf_token %}
+        <div class="inputs">
+            <label for="cname">User Email</label>
+            <div>
+                <input type="email" name="uemail" id="clientname" placeholder="Enter your User Email">
+                <p id="nameErr"></p>
+            </div>
+        </div>
+        <div class="inputs">
+            <label for="cname">User Password</label>
+            <div>
+                <input type="password" name="upassword" id="clientname" placeholder="Enter your User Password">
+                <p id="nameErr"></p>
+            </div>
+        </div>
+        <div class="inputs">
+            <button type="submit">Login in </button>
+        </div>
+    </form>
+</div>
+
+
+
+<div class="form">
+    <form id="siginform" method="post">
+        {% csrf_token %}
+        <div class="inputs">
+            <label for="cname">User Name</label>
+            <div>
+                <input type="text" name="sname" id="clientname" placeholder="Enter your User name">
+                <p id="nameErr"></p>
+            </div>
+        </div>
+        <div class="inputs">
+            <label for="cname">User Email</label>
+            <div>
+                <input type="email" name="uemail" id="clientname" placeholder="Enter your User Email">
+                <p id="nameErr"></p>
+            </div>
+        </div>
+        <div class="inputs">
+            <label for="cname">User Mobile</label>
+            <div>
+                <input type="tel" name="uemail" id="clientname" placeholder="Enter your User Email">
+                <p id="nameErr"></p>
+            </div>
+        </div>
+        <div class="inputs">
+            <label for="cname">User Password</label>
+            <div>
+                <input type="password" name="upassword" id="clientname" placeholder="Enter your User Password">
+                <p id="nameErr"></p>
+            </div>
+        </div>
+        <div class="inputs">
+            <label for="cname">User Profile</label>
+            <div>
+                <input type="file" name="uemail" id="clientimages" placeholder="Enter your User Email">
+                <p id="nameErr"></p>
+            </div>
+        </div>
+        <div class="inputs">
+            <button type="submit">Complete profile </button>
+        </div>
+    </form>
+</div> -->
+{% endblock %}

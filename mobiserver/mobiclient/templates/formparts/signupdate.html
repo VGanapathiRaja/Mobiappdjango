@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% block Title %} Connect page 😍😍😎😎😎 {% endblock %}
+{% block content %}
+<div class="form">
+    <form id="siginform" method="post">
+        {% csrf_token %}
+
+        <div class="inputs">
+            <label for="clientname">User Name</label>
+            <input type="text" name="uname" value="{{updatedata.uname}}">
+        </div>
+
+        <div class="inputs">
+            <label for="clientemail">User Email</label>
+            <input type="email" name="uemail" value="{{updatedata.uemail}}">
+        </div>
+
+        <div class="inputs">
+            <label for="clientpassword">User Password</label>
+            <input type="password" name="upassword" value="{{updatedata.upassword}}">
+
+        </div>
+
+        <div class="inputs">
+            <button type="submit">Update Data</button>
+        </div>
+
+        <p id="successMsg"></p>
+    </form>
+
+    <form id="siginform" method="POST">
+        {% csrf_token %}
+
+        <div class="inputs">
+            <label for="clientname">User Name</label>
+            <input type="text" name="uname" id="clientname" value="{{}}">
+            <p id="nameErr"></p>
+        </div>
+
+        <div class="inputs">
+            <label for="clientemail">User Email</label>
+            <input type="email" name="uemail" id="clientemail" placeholder="Enter your User Email">
+            <p id="emailErr"></p>
+        </div>
+
+        <div class="inputs">
+            <label for="clientpassword">User Password</label>
+            <input type="password" name="upassword" id="clientpassword" placeholder="Enter your User Password">
+            <p id="passwordErr"></p>
+        </div>
+
+        <div class="inputs">
+            <button type="submit">Sign In</button>
+        </div>
+
+        <p id="successMsg"></p>
+    </form>
+
+</div>
+
+
+{% endblock %}

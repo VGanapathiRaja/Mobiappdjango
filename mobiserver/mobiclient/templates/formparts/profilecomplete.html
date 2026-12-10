@@ -1,50 +1,53 @@
 {% extends 'base.html' %}
 {% block Title %} Connect page 😍😍😎😎😎 {% endblock %}
 
-{% block content %}
-<div class="form">
-    <form id="siginform" method="post">
-        {% csrf_token %}
-        <div class="inputs">
-            <label for="cname">User Name</label>
-            <div>
-                <input type="text" name="sname" id="clientname" placeholder="Enter your User name">
-                <p id="nameErr"></p>
+{% extends 'base.html' %}
 
-                <button type=""></button>
-            </div>
-        </div>
+{% block Title %}
+Registration Page
+{% endblock %}
+
+{% block content %}
+
+<div class="form">
+
+    <form id="siginform" method="POST" enctype="multipart/form-data">
+
+        {% csrf_token %}
+
         <div class="inputs">
-            <label for="cname">User Email</label>
-            <div>
-                <input type="email" name="uemail" id="clientname" placeholder="Enter your User Email">
-                <p id="nameErr"></p>
-            </div>
+            <label>User Name</label>
+            <input type="text" name="sname" placeholder="Enter your User name" required>
         </div>
+
         <div class="inputs">
-            <label for="cname">User Mobile</label>
-            <div>
-                <input type="tel" name="uemail" id="clientname" placeholder="Enter your User Email">
-                <p id="nameErr"></p>
-            </div>
+            <label>User Email</label>
+            <input type="email" name="uemail" placeholder="Enter your Email" required>
         </div>
+
         <div class="inputs">
-            <label for="cname">User Password</label>
-            <div>
-                <input type="password" name="upassword" id="clientname" placeholder="Enter your User Password">
-                <p id="nameErr"></p>
-            </div>
+            <label>User Mobile</label>
+            <input type="tel" name="umobile" placeholder="Enter your Mobile" required>
         </div>
+
         <div class="inputs">
-            <label for="cname">User Profile</label>
-            <div>
-                <input type="file" name="uemail" id="clientimages" placeholder="Enter your User Email">
-                <p id="nameErr"></p>
-            </div>
+            <label>User Password</label>
+            <input type="password" name="upassword" placeholder="Enter your Password" required>
         </div>
+
         <div class="inputs">
-            <button type="submit">Complete profile </button>
+            <label>User Profile</label>
+            <input type="file" name="uprofile" accept="image/*" required>
         </div>
+
+        <div class="inputs">
+            <button type="submit">
+                Complete Profile
+            </button>
+        </div>
+
     </form>
+
 </div>
+
 {% endblock %}
